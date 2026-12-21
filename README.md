@@ -1,15 +1,12 @@
-# 📄 DocChat 
+# DocChat
 
-Aplicação desenvolvida em **Python** que utiliza **Retrieval-Augmented Generation (RAG)** para permitir conversas com documentos PDF por meio de Inteligência Artificial.
+Faça perguntas sobre vários PDFs e confira os documentos, páginas e trechos que fundamentam cada resposta. O DocChat combina busca semântica e geração de texto (RAG) em uma interface Streamlit.
 
-Construída com **Streamlit, LangChain, ChromaDB e OpenAI API**, oferece busca semântica, histórico de conversas, respostas em streaming e referências às fontes consultadas.
+[Demonstração](#demonstração) · [Como executar](#como-executar) · [Testes](#testes) · [Privacidade e custos](#privacidade-e-custos)
 
-## 🎥 Demonstração
-
-
+## Demonstração
 
 https://github.com/user-attachments/assets/69229350-1286-4d99-bae3-6d0eb70af624
-
 
 ### Interface da aplicação
 
@@ -17,11 +14,11 @@ https://github.com/user-attachments/assets/69229350-1286-4d99-bae3-6d0eb70af624
 
 <img width="1917" height="871" alt="Captura de tela 2026-10-22 215450" src="https://github.com/user-attachments/assets/ff24c7f3-0eb2-47c2-826a-a108c8ba4e50" />
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 **Python 3.13** • **Streamlit** • **LangChain** • **ChromaDB** • **OpenAI API** • **Pytest** • **GitHub Actions**
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 - Upload e processamento de múltiplos PDFs.
 - Indexação e busca semântica com embeddings.
@@ -31,29 +28,15 @@ https://github.com/user-attachments/assets/69229350-1286-4d99-bae3-6d0eb70af624
 - Gerenciamento de documentos e isolamento da base vetorial por sessão.
 - Testes automatizados e integração contínua.
 
-## 🧠 Como funciona?
+## Como funciona?
 
 O DocChat utiliza uma arquitetura RAG para recuperar informações relevantes antes de gerar respostas:
 
-```text
-Upload de PDFs
-      ↓
-Extração e divisão do texto
-      ↓
-OpenAI Embeddings
-      ↓
-ChromaDB (Banco Vetorial)
-      ↓
-Pergunta → Busca Semântica
-      ↓
-Contexto + Histórico
-      ↓
-OpenAI LLM
-      ↓
-Resposta + Fontes
-```
+1. **Indexação** — O DocChat extrai o texto dos PDFs, divide o conteúdo em trechos e salva os embeddings no ChromaDB.
+2. **Busca** — A pergunta orienta a seleção dos trechos mais relevantes.
+3. **Resposta** — O modelo recebe os trechos e o histórico da conversa. A interface exibe a resposta e as fontes para conferência.
 
-## 🚀 Como executar
+## Como executar
 
 **1. Clone o repositório**
 
@@ -77,7 +60,7 @@ python -m venv venv
 
 Informe sua chave da OpenAI na barra lateral ou configure `OPENAI_API_KEY` em um arquivo `.env`, utilizando `.env.example` como referência.
 
-## 🧪 Testes
+## Testes
 
 O projeto utiliza **Pytest** com embeddings locais e um modelo simulado, permitindo executar os testes sem chamadas pagas à OpenAI.
 
@@ -88,7 +71,7 @@ O projeto utiliza **Pytest** com embeddings locais e um modelo simulado, permiti
 
 O **GitHub Actions** executa os testes em pushes e pull requests.
 
-## ⚠️ Observações
+## Privacidade e custos
 
 - PDFs digitalizados precisam passar por OCR.
 - O conteúdo dos documentos é enviado à OpenAI para processamento.
@@ -97,8 +80,6 @@ O **GitHub Actions** executa os testes em pushes e pull requests.
 - Respostas geradas por IA devem ser verificadas nas fontes originais.
 - A utilização da API da OpenAI pode gerar custos.
 
-## 👨‍💻 Desenvolvedor
+## Autor
 
-**Patrick Ramos** — Estudante de Análise e Desenvolvimento de Sistemas, com foco em Backend Python e Inteligência Artificial.
-
-[GitHub](https://github.com/ramoos05) • [LinkedIn](https://www.linkedin.com/in/ramos-dev/)
+[Patrick Ramos](https://github.com/ramoos05) · [LinkedIn](https://www.linkedin.com/in/ramos-dev/)
